@@ -14,6 +14,10 @@ def lote_exemplo():
             Predio(
                 id="P2", implantacao=Polygon([(18, 6), (26, 6), (26, 14), (18, 14)])
             ),
+            Predio(
+                id="P3",
+                implantacao=Polygon([(1, 1), (4, 1), (4, 4), (1, 4)]),
+            ),
         ],
     )
     return lote
@@ -24,16 +28,16 @@ def test_area_total():
 
 
 def test_area_construida():
-    assert pytest.approx(lote_exemplo().area_construida()) == 124.0
+    assert pytest.approx(lote_exemplo().area_construida()) == 98.0
 
 
 def test_area_livre():
-    assert pytest.approx(lote_exemplo().area_livre()) == 476.0
+    assert pytest.approx(lote_exemplo().area_livre()) == 502.0
 
 
 def test_area_util_recuo():
-    assert pytest.approx(lote_exemplo().area_util_recuo()) == 440.0
+    assert pytest.approx(lote_exemplo().area_util_recuo()) == 416.0
 
 
-def test_predio_invade_recuo():
+def test_recuo_preservado():
     assert lote_exemplo().recuo_preservado() is False
